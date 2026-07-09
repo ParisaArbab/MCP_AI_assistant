@@ -237,6 +237,3 @@ For production use, add:
 - User permission checks
 - Logging and monitoring
 
-## License
-
-This project is licensed under the MIT License.
