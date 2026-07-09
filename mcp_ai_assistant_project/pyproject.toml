@@ -1,0 +1,30 @@
+[project]
+name = "mcp-ai-assistant"
+version = "0.1.0"
+description = "An MCP-based AI assistant that connects to external tools."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.7.0",
+    "rich>=13.7.0"
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.40.0"]
+dev = ["pytest>=8.2.0", "ruff>=0.5.0"]
+
+[project.scripts]
+mcp-assistant-server = "mcp_ai_assistant.server:main"
+mcp-assistant-demo = "mcp_ai_assistant.demo:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
