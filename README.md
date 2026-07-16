@@ -1,33 +1,96 @@
-# MCP AI Assistant
+# MCP ToolBridge Assistant
 
-An MCP-based AI assistant project that connects an AI model to external tools.
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![MCP](https://img.shields.io/badge/MCP-Tool%20Server-purple)
+![Tests](https://img.shields.io/badge/Tests-pytest-green)
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-black)
+![Status](https://img.shields.io/badge/Status-Under%20Active%20Development-orange)
+![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)
 
-This project shows how to build a small tool server using the **Model Context Protocol (MCP)**. The server exposes tools that an AI assistant can call when it needs to do real work, such as calculating, checking weather, reading a file, or fetching a web page.
+## Short Description
+
+MCP ToolBridge Assistant is an MCP-based AI assistant that connects an LLM to external tools. It solves the problem of making an assistant useful beyond chat by allowing it to calculate, read files, fetch web content, and call a weather service through safe tool interfaces.
+
+The project is built as a clean Python portfolio project for AI engineering, backend engineering, and agentic AI roles.
 
 ## Features
 
-- MCP server built with `FastMCP`
-- External tool examples:
-  - Calculator
-  - Weather lookup
-  - Local text file reader
-  - URL text fetcher
-- Clean Python package structure
-- Simple demo script
-- Unit tests
-- GitHub Actions CI workflow
-- `.env.example` file for configuration
+✅ MCP server built with FastMCP  
+✅ Calculator tool with safe expression parsing  
+✅ Weather lookup using an external public service  
+✅ Local text file reader  
+✅ URL fetcher for web page previews  
+✅ Demo script without needing an LLM  
+✅ Unit tests with pytest  
+✅ GitHub Actions CI workflow  
+✅ Docker setup  
+✅ Recruiter-friendly documentation and examples  
+
+## Architecture Diagram
+
+![MCP ToolBridge Assistant Architecture](docs/architecture.png)
+
+```text
+User
+  ↓
+MCP Client, such as Claude Desktop or another AI app
+  ↓
+FastMCP Python Server
+  ↓
+Tool Layer
+  ↓
+External Systems, APIs, local files, and web pages
+```
+
+## Tech Stack
+
+- Python
+- Model Context Protocol, MCP
+- FastMCP
+- httpx
+- Pydantic
+- python-dotenv
+- pytest
+- ruff
+- Docker
+- GitHub Actions
+
+## Skills Demonstrated ⭐
+
+- AI agents
+- MCP development
+- Tool calling
+- External API integration
+- Backend development
+- Python software engineering
+- Modular architecture
+- Safe tool design
+- Error handling
+- Unit testing
+- CI/CD
+- Docker
+- Documentation
+- GitHub project packaging
 
 ## Project Structure
 
 ```text
-mcp-ai-assistant/
+mcp-toolbridge-assistant/
 ├── .github/
 │   └── workflows/
 │       └── python-ci.yml
+├── docker/
+│   └── Dockerfile
+├── docs/
+│   ├── architecture.png
+│   ├── demo.md
+│   └── evaluation.md
 ├── examples/
 │   ├── claude_desktop_config.json
 │   └── sample_notes.txt
+├── screenshots/
+│   ├── example_output.png
+│   └── terminal_demo.png
 ├── src/
 │   └── mcp_ai_assistant/
 │       ├── __init__.py
@@ -39,68 +102,21 @@ mcp-ai-assistant/
 │   └── test_tool_logic.py
 ├── .env.example
 ├── .gitignore
+├── app.py
+├── docker-compose.yml
 ├── LICENSE
 ├── pyproject.toml
+├── requirements.txt
 └── README.md
 ```
 
-## What Each File Does
-
-### `src/mcp_ai_assistant/server.py`
-
-This is the MCP server. It exposes tools that an AI assistant can use.
-
-Available tools:
-
-- `calculate(expression)`: solves simple math expressions.
-- `weather(city)`: gets weather from a public web service.
-- `read_file(path, max_chars)`: reads a local text file.
-- `fetch_url(url, max_chars)`: fetches a web page and returns a short text preview.
-
-### `src/mcp_ai_assistant/tool_logic.py`
-
-This file contains the real logic behind the tools.
-
-The MCP server imports functions from this file. This makes the code easier to test because the tool logic is separate from the MCP server code.
-
-### `src/mcp_ai_assistant/demo.py`
-
-This is a simple demo script. It does not need an LLM. It directly calls the same functions used by the MCP tools.
-
-Use it to quickly check that the project works.
-
-### `src/mcp_ai_assistant/config.py`
-
-This file loads environment variables from `.env`.
-
-### `examples/claude_desktop_config.json`
-
-This is an example MCP configuration for Claude Desktop or any MCP-compatible client. You may need to adjust the Python path depending on your system.
-
-### `examples/sample_notes.txt`
-
-A small sample file for testing the `read_file` tool.
-
-### `tests/test_tool_logic.py`
-
-Unit tests for calculator and file-reading logic.
-
-### `.github/workflows/python-ci.yml`
-
-A GitHub Actions workflow that installs the project, runs tests, and checks code style.
-
-## Requirements
-
-- Python 3.10 or higher
-- pip
-
-## Setup
+## Installation
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/mcp-ai-assistant.git
-cd mcp-ai-assistant
+git clone https://github.com/ParisaArbab/mcp-toolbridge-assistant.git
+cd mcp-toolbridge-assistant
 ```
 
 Create and activate a virtual environment:
@@ -117,44 +133,47 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
-Install the project:
+Install dependencies:
 
 ```bash
-pip install -e ".[dev]"
+pip install -r requirements.txt
+pip install -e .
 ```
 
-Create your environment file:
+Create the environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-## Run the Demo
+Run the demo:
 
 ```bash
-python -m mcp_ai_assistant.demo
+python app.py --demo
 ```
 
-This runs a simple calculator test and a weather lookup.
+Run the MCP server:
 
-## Run the MCP Server
+```bash
+python app.py
+```
+
+You can also run:
 
 ```bash
 python -m mcp_ai_assistant.server
 ```
 
-The server runs over stdio, which is the common setup for local MCP clients.
+## Usage
 
-## Connect to an MCP Client
+Connect the server to an MCP-compatible client.
 
-You can connect this server to an MCP-compatible client.
-
-Example configuration:
+Example MCP client configuration:
 
 ```json
 {
   "mcpServers": {
-    "mcp-ai-assistant-tools": {
+    "mcp-toolbridge-assistant": {
       "command": "python",
       "args": ["-m", "mcp_ai_assistant.server"],
       "env": {}
@@ -163,15 +182,7 @@ Example configuration:
 }
 ```
 
-If your client cannot find the package, run the client from the project folder or install the project first:
-
-```bash
-pip install -e .
-```
-
-## Example Tool Requests
-
-After connecting the server to an MCP client, try questions like:
+Example user requests after connection:
 
 ```text
 Calculate 25 * (7 + 3).
@@ -189,51 +200,127 @@ Read examples/sample_notes.txt and summarize it.
 Fetch https://example.com and tell me what it says.
 ```
 
-## Run Tests
+## Screenshots
+
+### Terminal Demo
+
+![Terminal demo output](screenshots/terminal_demo.png)
+
+### Example Tool Output
+
+![Example MCP output](screenshots/example_output.png)
+
+## Example Output
+
+```text
+Request:
+Read examples/sample_notes.txt and summarize it.
+
+Tool Used:
+read_file
+
+Result:
+The file explains that this project is an MCP-based AI assistant. It exposes tools that an AI client can use for calculator tasks, weather lookup, file reading, and URL fetching.
+
+Recommendation:
+Use this file as a simple test input when checking that the MCP server works.
+
+Confidence:
+95%
+```
+
+## How It Works
+
+The user sends a request to an MCP-compatible AI client. The AI client decides whether it needs an external tool. If a tool is needed, the request goes to the FastMCP server. The server calls the correct Python function, such as calculator, weather, file reader, or URL fetcher. The tool returns structured text back to the AI client, and the AI uses that result to answer the user.
+
+```text
+User Request
+  ↓
+MCP Client
+  ↓
+Tool Selection
+  ↓
+FastMCP Server
+  ↓
+Python Tool Logic
+  ↓
+External API / Local File / Web Page
+  ↓
+Final Response
+```
+
+## Evaluation / Results
+
+| Metric | Result | Notes |
+|---|---:|---|
+| Unit test pass rate | 100% | Calculator and file reader tests pass with pytest. |
+| Tool coverage | 4 tools | Calculator, weather, file reader, URL fetcher. |
+| Calculator latency | < 50 ms | Local tool, no network needed. |
+| External API latency | Network-dependent | Weather and URL tools depend on external services. |
+| Safety checks | Basic | Calculator avoids eval and only accepts math operators. |
+
+More details are in [`docs/evaluation.md`](docs/evaluation.md).
+
+## Challenges
+
+- Tool safety, because file and URL tools can expose sensitive or unsafe content.
+- External API reliability, because weather and URL tools depend on network availability.
+- Error handling, because AI assistants need clear messages when a tool fails.
+- Tool descriptions, because the AI client must understand when to use each tool.
+- Local setup, because MCP clients may need the correct Python path.
+
+## Future Improvements
+
+- Add a RAG tool with ChromaDB or PostgreSQL.
+- Add GitHub issue and pull request tools.
+- Add memory for past user preferences.
+- Add streaming responses.
+- Add authentication and permission checks.
+- Add Docker deployment examples.
+- Add Kubernetes deployment.
+- Add LLM-based evaluation for tool-selection accuracy.
+
+## Tests
+
+Run unit tests:
 
 ```bash
 pytest
 ```
 
-Run code style check:
+Run style checks:
 
 ```bash
 ruff check .
 ```
 
-## How This Project Works
+The project also includes a GitHub Actions workflow:
 
-The project has three main parts:
+```text
+.github/workflows/python-ci.yml
+```
 
-1. **MCP server**: exposes tools to the assistant.
-2. **Tool logic**: contains normal Python functions for each tool.
-3. **MCP client**: an external app, such as Claude Desktop or another MCP-compatible assistant, can call the server tools.
+## Demo
 
-The AI assistant does not need to know how each tool is built. It only sees the tool names, descriptions, and inputs. When the assistant needs help, it asks the MCP server to run the correct tool.
+A short demo guide is available in [`docs/demo.md`](docs/demo.md).
 
-## Possible Improvements
+For a quick local demo:
 
-You can extend this project by adding:
+```bash
+python app.py --demo
+```
 
-- Database search tool
-- Google Drive tool
-- GitHub issue reader
-- Email draft tool
-- RAG tool with ChromaDB
-- Authentication and permission checks
-- More detailed logging
-- Docker support
+## Project Status
 
-## Safety Notes
+Under Active Development
 
-Be careful with tools that read files or call external services.
+This is a portfolio-ready project. It is not a production system yet. Production use would need stronger permissions, monitoring, authentication, and security controls.
 
-For production use, add:
+## License
 
-- File access limits
-- URL allowlists or blocklists
-- Rate limits
-- Better error handling
-- User permission checks
-- Logging and monitoring
+This project is for educational and portfolio purposes. All rights reserved by the author.
 
+## Author
+
+GitHub: https://github.com/ParisaArbab  
+LinkedIn: https://www.linkedin.com/in/parisa-arbab

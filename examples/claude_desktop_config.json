@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mcp-ai-assistant-tools": {
+      "command": "python",
+      "args": ["-m", "mcp_ai_assistant.server"],
+      "env": {}
+    }
+  }
+}
