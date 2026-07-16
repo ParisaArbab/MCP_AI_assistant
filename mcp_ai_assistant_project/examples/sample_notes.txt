@@ -1,4 +1,0 @@
-This is a sample text file.
-
-Use it to test the read_file MCP tool.
-For example, ask the assistant to read examples/sample_notes.txt and summarize it.
